@@ -1,0 +1,29 @@
+@model web_final.Models.HangHoa
+@{
+    ViewData["Title"] = "Xóa hàng hóa";
+}
+
+<h2 class="section-title">Xác nhận xóa hàng hóa</h2>
+
+<div class="delete-box">
+    <p class="delete-warning">Bạn có chắc chắn muốn xóa sản phẩm này không? Hành động này không thể hoàn tác.</p>
+
+    <div class="delete-content">
+        <div class="detail-image">
+            <img src="~/images/@Model.Anh" alt="@Model.TenHang" />
+        </div>
+
+        <div class="detail-info">
+            <p><strong>Mã hàng:</strong> @Model.MaHang</p>
+            <p><strong>Tên hàng:</strong> @Model.TenHang</p>
+            <p><strong>Loại hàng:</strong> @ViewBag.TenLoai</p>
+            <p><strong>Giá:</strong> <span class="price">@(Model.Gia?.ToString("0") ?? "0")</span></p>
+
+            <form asp-action="Delete" method="post" class="actions">
+                <input type="hidden" name="id" value="@Model.MaHang" />
+                <button type="submit" class="btn-submit">Xác nhận xóa</button>
+                <a asp-action="Index" class="btn-cancel">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>
