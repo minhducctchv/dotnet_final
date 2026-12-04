@@ -1,0 +1,24 @@
+@model web_final.Models.HangHoa
+@{
+    ViewData["Title"] = "Chi tiết hàng hóa";
+}
+
+<h2 class="section-title">Chi tiết hàng hóa</h2>
+
+<div class="detail-box">
+    <div class="detail-image">
+        <img src="~/images/@Model.Anh" alt="@Model.TenHang" />
+    </div>
+
+    <div class="detail-info">
+        <p><strong>Mã hàng:</strong> @Model.MaHang</p>
+        <p><strong>Tên hàng:</strong> @Model.TenHang</p>
+        <p><strong>Loại hàng:</strong> @ViewBag.TenLoai</p>
+        <p><strong>Giá:</strong> <span class="price">@(Model.Gia?.ToString("0") ?? "0")</span></p>
+        <p><strong>File ảnh:</strong> @Model.Anh</p>
+
+        <div class="actions">
+            <a asp-action="Index" class="btn-submit">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>

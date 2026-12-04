@@ -28,6 +28,21 @@ namespace web_final.Controllers
             return PartialView("_ProductList", danhSach);
         }
 
+        // Xem chi tiết hàng hóa theo mã
+        public IActionResult Details(int id)
+        {
+            var hangHoa = _db.HangHoas.Find(id);
+            if (hangHoa == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.LoaiHangs = _db.LoaiHangs.ToList();
+            var loai = _db.LoaiHangs.Find(hangHoa.MaLoai);
+            ViewBag.TenLoai = loai != null ? loai.TenLoai : "Không xác định";
+            return View(hangHoa);
+        }
+
         // Hiển thị form thêm hàng hóa mới
         [HttpGet]
         public IActionResult Create()

@@ -12,9 +12,14 @@ else
         @foreach (var item in Model)
         {
             <div class="product-card">
-                <img src="~/images/@item.Anh" alt="@item.TenHang" />
-                <h3>@item.TenHang</h3>
+                <a asp-controller="Home" asp-action="Details" asp-route-id="@item.MaHang" class="product-link">
+                    <img src="~/images/@item.Anh" alt="@item.TenHang" />
+                    <h3>@item.TenHang</h3>
+                </a>
                 <p class="price">@(item.Gia?.ToString("0") ?? "0")</p>
+                <div class="card-actions">
+                    <a asp-controller="Home" asp-action="Details" asp-route-id="@item.MaHang" class="btn-card btn-detail">Chi tiết</a>
+                </div>
             </div>
         }
     </div>
