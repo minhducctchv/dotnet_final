@@ -1,0 +1,25 @@
+# .NET build outputs
+bin/
+obj/
+out/
+publish/
+
+# IDE & Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Logs & Temp
+*.log
+*.tmp
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

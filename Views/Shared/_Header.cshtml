@@ -1,0 +1,25 @@
+@{
+    var loaiHangs = ViewBag.LoaiHangs as List<LoaiHang> ?? new List<LoaiHang>();
+}
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a asp-controller="Home" asp-action="Index" class="brand">QLHangHoa</a>
+
+        <nav class="nav">
+            <ul class="nav-list">
+                <li>
+                    <a href="/Home/Index" class="nav-link active" onclick="locHangHoa('', this); return false;">Trang chủ</a>
+                </li>
+                @foreach (var item in loaiHangs)
+                {
+                    <li>
+                        <a href="/Home/Index?maLoai=@item.MaLoai" class="nav-link" onclick="locHangHoa('@item.MaLoai', this); return false;">@item.TenLoai</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <a asp-controller="Home" asp-action="Create" class="btn-add">+ Thêm hàng hóa</a>
+    </div>
+</header>

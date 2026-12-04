@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? "QLHangHoa")</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <partial name="_Header" />
+
+    <main class="container main-content" id="main-content">
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    <script>
+        function locHangHoa(maLoai, el) {
+            document.querySelectorAll('.nav-link').forEach(function (link) {
+                link.classList.remove('active');
+            });
+            el.classList.add('active');
+
+            var url = maLoai ? '/Home/Filter?maLoai=' + maLoai : '/Home/Filter';
+
+            fetch(url)
+                .then(function (res) { return res.text(); })
+                .then(function (html) {
+                    document.getElementById('main-content').innerHTML = html;
+                });
+        }
+    </script>
+</body>
+</html>

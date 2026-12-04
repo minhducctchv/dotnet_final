@@ -1,0 +1,21 @@
+@model IEnumerable<web_final.Models.HangHoa>
+
+<h2 class="section-title">@(ViewBag.Heading ?? "Danh sách hàng hóa")</h2>
+
+@if (!Model.Any())
+{
+    <p class="empty-msg">Không có hàng hóa nào.</p>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (var item in Model)
+        {
+            <div class="product-card">
+                <img src="~/images/@item.Anh" alt="@item.TenHang" />
+                <h3>@item.TenHang</h3>
+                <p class="price">@(item.Gia?.ToString("0") ?? "0")</p>
+            </div>
+        }
+    </div>
+}

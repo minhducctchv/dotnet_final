@@ -1,0 +1,37 @@
+@model web_final.Models.HangHoa
+@{
+    ViewData["Title"] = "Thêm hàng hóa";
+}
+
+<h2 class="section-title">Thêm hàng hóa mới</h2>
+
+<form asp-action="Create" method="post" class="form-box">
+    <div class="field">
+        <label asp-for="MaLoai">Loại hàng</label>
+        <select asp-for="MaLoai" asp-items="ViewBag.MaLoai"></select>
+        <span asp-validation-for="MaLoai" class="error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="TenHang">Tên hàng</label>
+        <input asp-for="TenHang" type="text" />
+        <span asp-validation-for="TenHang" class="error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Gia">Giá (100 - 5000)</label>
+        <input asp-for="Gia" type="text" />
+        <span asp-validation-for="Gia" class="error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Anh">Tên file ảnh (.jpg, .png, .gif, .tiff)</label>
+        <input asp-for="Anh" type="text" placeholder="Img_1.jpg" />
+        <span asp-validation-for="Anh" class="error"></span>
+    </div>
+
+    <div class="actions">
+        <button type="submit" class="btn-submit">Thêm mới</button>
+        <a asp-action="Index" class="btn-cancel">Quay lại</a>
+    </div>
+</form>
