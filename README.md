@@ -45,6 +45,65 @@ project_donet/
   - Validate bằng Data Annotations trên server (`ModelState.IsValid`):
     - `Gia`: bắt buộc là số trong khoảng `100` đến `5000`.
     - `Anh`: tên file ảnh phải có đuôi `.jpg`, `.png`, `.gif` hoặc `.tiff`.
+- **Cập nhật hàng hóa (`/Home/Edit/{id}`)**: Bấm nút **Sửa** trên từng sản phẩm để mở form có sẵn dữ liệu, giữ nguyên toàn bộ luật validation và lưu thay đổi vào SQL Server.
+
+## Hướng dẫn làm tính năng Sửa hàng hóa (nhánh `update`)
+
+Khi giáo viên yêu cầu bổ sung chức năng sửa (`Update` / `Edit`) từ nhánh gốc `master`, thực hiện theo 4 bước sau:
+
+### Bước 1: Thêm cặp action `[HttpGet] Edit(int id)` và `[HttpPost] Edit(HangHoa model)` trong `Controllers/HomeController.cs`
+- **`[HttpGet] Edit(int id)`**:
+  - Tìm bản ghi bằng `_db.HangHoas.Find(id)`. Nếu `null` thì trả về `NotFound()`.
+  - Nạp `ViewBag.LoaiHangs` cho menu và `ViewBag.MaLoai = new SelectList(loaiHangs, "MaLoai", "TenLoai", hangHoa.MaLoai)` (tham số thứ 4 để tự chọn sẵn loại hàng hiện tại).
+  - Trả về `View(hangHoa)`.
+- **`[HttpPost] Edit(HangHoa model)`**:
+  - Kiểm tra `ModelState.IsValid` (tự áp dụng lại toàn bộ Data Annotations trên `HangHoa`).
+  - Tìm lại bản ghi theo `model.MaHang`, cập nhật các trường `MaLoai`, `TenHang`, `Gia`, `Anh` rồi gọi `_db.SaveChanges()` và `RedirectToAction("Index")`. *(Cách ngắn hơn khi code nhanh: `_db.HangHoas.Update(model); _db.SaveChanges();`)*
+  - Nếu lỗi validation thì nạp lại `ViewBag.LoaiHangs`, `ViewBag.MaLoai` và `return View(model);`.
+
+```csharp
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult Edit(HangHoa model)
+{
+    if (ModelState.IsValid)
+    {
+        var existing = _db.HangHoas.Find(model.MaHang);
+        if (existing == null) return NotFound();
+
+        existing.MaLoai = model.MaLoai;
+        existing.TenHang = model.TenHang;
+        existing.Gia = model.Gia;
+        existing.Anh = model.Anh;
+        _db.SaveChanges();
+        return RedirectToAction("Index");
+    }
+
+    var loaiHangs = _db.LoaiHangs.ToList();
+    ViewBag.LoaiHangs = loaiHangs;
+    ViewBag.MaLoai = new SelectList(loaiHangs, "MaLoai", "TenLoai", model.MaLoai);
+    return View(model);
+}
+```
+
+### Bước 2: Tạo View `Views/Home/Edit.cshtml`
+- Copy cấu trúc form từ `Views/Home/Create.cshtml`, đổi `asp-action="Edit"`.
+- **Quan trọng nhất (rất hay quên khi thi)**: Phải có thẻ ẩn lưu khóa chính để gửi `MaHang` lên khi submit:
+
+```cshtml
+<input type="hidden" asp-for="MaHang" />
+```
+
+### Bước 3: Thêm nút Sửa trong `Views/Shared/_ProductList.cshtml`
+- Trong vòng lặp `@foreach (var item in Model)`, thêm link trỏ sang `Edit` kèm `asp-route-id="@item.MaHang"`:
+
+```cshtml
+<a asp-controller="Home" asp-action="Edit" asp-route-id="@item.MaHang" class="btn-card btn-edit">Sửa</a>
+```
+
+### Bước 4: Bổ sung CSS trong `wwwroot/css/site.css` và kiểm thử
+- Thêm style `.card-actions`, `.btn-card`, `.btn-edit`.
+- Chạy `dotnet run`, bấm **Sửa** trên 1 sản phẩm, thử nhập giá ngoài khoảng `100–5000` để kiểm tra validation, sau đó nhập dữ liệu hợp lệ và lưu để xác nhận cập nhật trong SQL Server.
 
 ## Yêu cầu & Cách chạy
 

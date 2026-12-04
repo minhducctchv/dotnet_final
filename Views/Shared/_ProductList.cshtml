@@ -15,6 +15,9 @@ else
                 <img src="~/images/@item.Anh" alt="@item.TenHang" />
                 <h3>@item.TenHang</h3>
                 <p class="price">@(item.Gia?.ToString("0") ?? "0")</p>
+                <div class="card-actions">
+                    <a asp-controller="Home" asp-action="Edit" asp-route-id="@item.MaHang" class="btn-card btn-edit">Sửa</a>
+                </div>
             </div>
         }
     </div>

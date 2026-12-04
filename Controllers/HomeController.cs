@@ -55,6 +55,49 @@ namespace web_final.Controllers
             return View(model);
         }
 
+        // Hiển thị form sửa hàng hóa
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var hangHoa = _db.HangHoas.Find(id);
+            if (hangHoa == null)
+            {
+                return NotFound();
+            }
+
+            var loaiHangs = _db.LoaiHangs.ToList();
+            ViewBag.LoaiHangs = loaiHangs;
+            ViewBag.MaLoai = new SelectList(loaiHangs, "MaLoai", "TenLoai", hangHoa.MaLoai);
+            return View(hangHoa);
+        }
+
+        // Xử lý cập nhật hàng hóa
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(HangHoa model)
+        {
+            if (ModelState.IsValid)
+            {
+                var existing = _db.HangHoas.Find(model.MaHang);
+                if (existing == null)
+                {
+                    return NotFound();
+                }
+
+                existing.MaLoai = model.MaLoai;
+                existing.TenHang = model.TenHang;
+                existing.Gia = model.Gia;
+                existing.Anh = model.Anh;
+                _db.SaveChanges();
+                return RedirectToAction("Index");
+            }
+
+            var loaiHangs = _db.LoaiHangs.ToList();
+            ViewBag.LoaiHangs = loaiHangs;
+            ViewBag.MaLoai = new SelectList(loaiHangs, "MaLoai", "TenLoai", model.MaLoai);
+            return View(model);
+        }
+
         private List<HangHoa> LayDanhSachHangHoa(int? maLoai)
         {
             var query = _db.HangHoas.Where(h => h.Gia >= 100);

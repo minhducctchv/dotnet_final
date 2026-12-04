@@ -123,6 +123,30 @@ body {
     font-weight: 700;
 }
 
+.card-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-card {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.btn-edit {
+    background: #d68910;
+}
+
+.btn-edit:hover {
+    background: #b9770e;
+}
+
 /* Form */
 .form-box {
     max-width: 420px;
