@@ -45,6 +45,65 @@ project_donet/
   - Validate bằng Data Annotations trên server (`ModelState.IsValid`):
     - `Gia`: bắt buộc là số trong khoảng `100` đến `5000`.
     - `Anh`: tên file ảnh phải có đuôi `.jpg`, `.png`, `.gif` hoặc `.tiff`.
+- **Tìm kiếm hàng hóa theo tên (`/Home/Filter?maLoai=...&keyword=...`)**: Nhập từ khóa vào ô tìm kiếm trên thanh header để lọc danh sách sản phẩm theo `TenHang` bằng AJAX, kết hợp trực tiếp với loại hàng đang chọn.
+
+## Hướng dẫn làm tính năng Tìm kiếm (nhánh `search`)
+
+Khi giáo viên yêu cầu bổ sung chức năng tìm kiếm theo tên (kết hợp lọc loại hàng bằng AJAX) từ nhánh gốc `master`, thực hiện theo 4 bước sau:
+
+### Bước 1: Mở rộng `Index`, `Filter` và `LayDanhSachHangHoa` trong `Controllers/HomeController.cs`
+- Thêm tham số tùy chọn `string? keyword` vào `Index(int? maLoai, string? keyword)`, `Filter(int? maLoai, string? keyword)` và `LayDanhSachHangHoa(int? maLoai, string? keyword = null)`.
+- Trong `LayDanhSachHangHoa`, nếu `!string.IsNullOrWhiteSpace(keyword)` thì lọc thêm bằng LINQ `Contains` (EF Core dịch sang `LIKE N'%...%'` trong SQL Server):
+
+```csharp
+if (!string.IsNullOrWhiteSpace(keyword))
+{
+    var tuKhoa = keyword.Trim();
+    query = query.Where(h => h.TenHang.Contains(tuKhoa));
+    ViewBag.Heading = $"{ViewBag.Heading} — Tìm kiếm: \"{tuKhoa}\"";
+    ViewBag.Keyword = tuKhoa;
+}
+```
+
+### Bước 2: Thêm ô tìm kiếm trong `Views/Shared/_Header.cshtml`
+- Đặt form tìm kiếm trên thanh điều hướng, gắn `onsubmit="timKiemHangHoa(event)"` để chặn reload trang và gọi AJAX:
+
+```cshtml
+<form asp-controller="Home" asp-action="Index" method="get" class="search-form" onsubmit="timKiemHangHoa(event)">
+    <input type="text" id="search-input" name="keyword" value="@ViewBag.Keyword" placeholder="Tìm tên hàng..." />
+    <button type="submit" class="btn-search">Tìm</button>
+</form>
+```
+
+### Bước 3: Cập nhật JavaScript AJAX trong `Views/Shared/_Layout.cshtml`
+- Lưu loại hàng đang chọn vào biến `currentMaLoai`.
+- Gom logic gọi `fetch('/Home/Filter?...')` vào hàm `taiDanhSachHangHoa()` dùng `URLSearchParams` để gửi đồng thời cả `maLoai` và `keyword`:
+
+```javascript
+var currentMaLoai = '';
+
+function taiDanhSachHangHoa() {
+    var keywordInput = document.getElementById('search-input');
+    var keyword = keywordInput ? keywordInput.value.trim() : '';
+
+    var params = new URLSearchParams();
+    if (currentMaLoai) params.append('maLoai', currentMaLoai);
+    if (keyword) params.append('keyword', keyword);
+
+    var url = params.toString() ? '/Home/Filter?' + params.toString() : '/Home/Filter';
+    fetch(url)
+        .then(function (res) { return res.text(); })
+        .then(function (html) {
+            document.getElementById('main-content').innerHTML = html;
+        });
+}
+```
+
+- Khi click menu loại hàng (`locHangHoa`) hoặc submit tìm kiếm (`timKiemHangHoa`), chỉ cần cập nhật `currentMaLoai` (nếu đổi loại) và gọi `taiDanhSachHangHoa()`.
+
+### Bước 4: Bổ sung CSS trong `wwwroot/css/site.css` và kiểm thử
+- Thêm style `.search-form`, `.search-form input`, `.btn-search`.
+- Chạy `dotnet run`, thử gõ từ khóa vào ô tìm kiếm rồi bấm **Tìm** (không reload trang), sau đó bấm chuyển qua từng loại hàng trên menu để kiểm tra lọc kết hợp `maLoai + keyword`. Xóa trắng ô tìm kiếm và bấm **Tìm** để hiển thị lại toàn bộ danh sách.
 
 ## Yêu cầu & Cách chạy
 

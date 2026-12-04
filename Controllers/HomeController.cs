@@ -13,18 +13,18 @@ namespace web_final.Controllers
             _db = db;
         }
 
-        // Trang chủ: hiển thị hàng hóa có giá >= 100
-        public IActionResult Index(int? maLoai)
+        // Trang chủ: hiển thị hàng hóa có giá >= 100 (hỗ trợ lọc loại & tìm kiếm)
+        public IActionResult Index(int? maLoai, string? keyword)
         {
             ViewBag.LoaiHangs = _db.LoaiHangs.ToList();
-            var danhSach = LayDanhSachHangHoa(maLoai);
+            var danhSach = LayDanhSachHangHoa(maLoai, keyword);
             return View(danhSach);
         }
 
-        // Lọc hàng hóa theo loại bằng AJAX (trả về PartialView)
-        public IActionResult Filter(int? maLoai)
+        // Lọc & tìm kiếm hàng hóa bằng AJAX (trả về PartialView)
+        public IActionResult Filter(int? maLoai, string? keyword)
         {
-            var danhSach = LayDanhSachHangHoa(maLoai);
+            var danhSach = LayDanhSachHangHoa(maLoai, keyword);
             return PartialView("_ProductList", danhSach);
         }
 
@@ -55,7 +55,7 @@ namespace web_final.Controllers
             return View(model);
         }
 
-        private List<HangHoa> LayDanhSachHangHoa(int? maLoai)
+        private List<HangHoa> LayDanhSachHangHoa(int? maLoai, string? keyword = null)
         {
             var query = _db.HangHoas.Where(h => h.Gia >= 100);
 
@@ -68,6 +68,14 @@ namespace web_final.Controllers
             else
             {
                 ViewBag.Heading = "Danh sách hàng hóa";
+            }
+
+            if (!string.IsNullOrWhiteSpace(keyword))
+            {
+                var tuKhoa = keyword.Trim();
+                query = query.Where(h => h.TenHang.Contains(tuKhoa));
+                ViewBag.Heading = $"{ViewBag.Heading} — Tìm kiếm: \"{tuKhoa}\"";
+                ViewBag.Keyword = tuKhoa;
             }
 
             return query.ToList();

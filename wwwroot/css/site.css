@@ -74,6 +74,33 @@ body {
     background: #219150;
 }
 
+.search-form {
+    display: flex;
+    gap: 6px;
+}
+
+.search-form input {
+    padding: 6px 10px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 180px;
+}
+
+.btn-search {
+    background: #2980b9;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-search:hover {
+    background: #21618c;
+}
+
 /* Main Content */
 .main-content {
     padding: 24px 16px;

@@ -16,19 +16,43 @@
     <partial name="_Footer" />
 
     <script>
-        function locHangHoa(maLoai, el) {
-            document.querySelectorAll('.nav-link').forEach(function (link) {
-                link.classList.remove('active');
-            });
-            el.classList.add('active');
+        var currentMaLoai = '';
 
-            var url = maLoai ? '/Home/Filter?maLoai=' + maLoai : '/Home/Filter';
+        function taiDanhSachHangHoa() {
+            var keywordInput = document.getElementById('search-input');
+            var keyword = keywordInput ? keywordInput.value.trim() : '';
+
+            var params = new URLSearchParams();
+            if (currentMaLoai) {
+                params.append('maLoai', currentMaLoai);
+            }
+            if (keyword) {
+                params.append('keyword', keyword);
+            }
+
+            var query = params.toString();
+            var url = query ? '/Home/Filter?' + query : '/Home/Filter';
 
             fetch(url)
                 .then(function (res) { return res.text(); })
                 .then(function (html) {
                     document.getElementById('main-content').innerHTML = html;
                 });
+        }
+
+        function locHangHoa(maLoai, el) {
+            document.querySelectorAll('.nav-link').forEach(function (link) {
+                link.classList.remove('active');
+            });
+            el.classList.add('active');
+
+            currentMaLoai = maLoai || '';
+            taiDanhSachHangHoa();
+        }
+
+        function timKiemHangHoa(e) {
+            e.preventDefault();
+            taiDanhSachHangHoa();
         }
     </script>
 </body>
