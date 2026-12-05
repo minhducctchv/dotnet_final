@@ -1,14 +1,14 @@
 @model ErrorViewModel
 @{
-    ViewData["Title"] = "Lỗi";
+    ViewData["Title"] = "Error";
 }
 
-<div class="alert alert-danger" role="alert">
-    <h4 class="alert-heading">Đã xảy ra lỗi</h4>
-    <p>Yêu cầu của bạn không thể hoàn tất lúc này.</p>
-    @if (Model.ShowRequestId)
-    {
-        <hr />
-        <p class="mb-0"><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
-    }
-</div>
+<h1 class="text-danger">Error.</h1>
+<h2 class="text-danger">An error occurred while processing your request.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}

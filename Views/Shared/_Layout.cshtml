@@ -1,55 +1,46 @@
-@*
-    =========================================================================
-    LAYOUT CHUNG CỦA ỨNG DỤNG (Views/Shared/_Layout.cshtml)
-    =========================================================================
-    HƯỚNG DẪN GHÉP TEMPLATE HTML CỦA ĐỀ THI VÀO LAYOUT:
-    1. Copy toàn bộ tài nguyên tĩnh (css, js, images, fonts, vendor...) từ folder Template đề thi
-       vào trong thư mục `wwwroot/` (VD: wwwroot/css, wwwroot/js, wwwroot/images...).
-    2. Mở file `index.html` của Template:
-       - Phần <head> (CSS links): dán vào thẻ <head> bên dưới, nhớ đổi đường dẫn thành `~/...`
-         Ví dụ: href="css/style.css"  --->  href="~/css/style.css"
-       - Phần Header / Menu đầu trang: cắt dán vào `Views/Shared/_Header.cshtml`.
-       - Phần Nội dung chính (danh sách sản phẩm/dữ liệu): XÓA đi và giữ nguyên `@RenderBody()` bên dưới!
-       - Phần Footer cuối trang: cắt dán vào `Views/Shared/_Footer.cshtml`.
-       - Phần <script> cuối trang: dán trước thẻ đóng `</body>`, nhớ đổi src="js/..." -> src="~/js/...".
-    3. Giữ lại `@await RenderSectionAsync("Scripts", required: false)` ở cuối để các trang Create/Edit
-       có thể chèn thêm script Validation (`_ValidationScriptsPartial`) hoặc AJAX riêng.
-*@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@(ViewData["Title"] ?? "ASP.NET Core MVC")</title>
-
-    @* Bootstrap 5 & CSS đã tải sẵn OFFLINE trong wwwroot/lib/ và wwwroot/css/ *@
+    <title>@ViewData["Title"] - web_final</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-
-    @* TODO: Nếu Template đề thi có thêm file CSS riêng, khai báo tại đây với tiền tố ~/ *@
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">web_final</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
 
-    @* Phần Header / Thanh điều hướng tách riêng trong Views/Shared/_Header.cshtml *@
-    <partial name="_Header" />
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; @DateTime.Now.Year - web_final
+        </div>
+    </footer>
 
-    @* Phần nội dung chính của từng trang con (Index, Create, Edit, Details, Delete) *@
-    @* Giữ id="main-content" nếu muốn dùng AJAX cập nhật nhanh nội dung không reload trang *@
-    <main class="container my-4 flex-grow-1" id="main-content">
-        @RenderBody()
-    </main>
-
-    @* Phần Footer tách riêng trong Views/Shared/_Footer.cshtml *@
-    <partial name="_Footer" />
-
-    @* Các thư viện JS đã tải sẵn OFFLINE (jQuery, Bootstrap Bundle, site.js) *@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-
-    @* TODO: Nếu Template đề thi có thêm file JS riêng, khai báo tại đây với tiền tố ~/ *@
-
-    @* Nơi các View con chèn script riêng (VD: @section Scripts { <partial name="_ValidationScriptsPartial" /> }) *@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

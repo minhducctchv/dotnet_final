@@ -1,24 +1,18 @@
-/*
- * =========================================================================
- * CSS TÙY CHỈNH CỦA PROJECT (wwwroot/css/site.css)
- * =========================================================================
- * HƯỚNG DẪN:
- * - Khi nhận Template đề thi, copy các file CSS của Template vào wwwroot/css/
- *   và nhúng chúng trong Views/Shared/_Layout.cshtml bằng href="~/css/...".
- * - Bạn có thể thêm các style bổ sung cho form CRUD, thông báo lỗi Validation ở file này.
- */
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
 
 html {
-    font-size: 15px;
+  position: relative;
+  min-height: 100%;
 }
 
-/* Hiển thị lỗi Validation nổi bật */
-.field-validation-error,
-.validation-summary-errors {
-    color: #dc3545;
-    font-size: 0.9rem;
-}
-
-.input-validation-error {
-    border-color: #dc3545 !important;
+body {
+  margin-bottom: 60px;
 }
