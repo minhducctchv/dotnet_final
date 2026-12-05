@@ -1,0 +1,20 @@
+@*
+    =========================================================================
+    VIEW CỦA MenuViewComponent (Views/Shared/Components/Menu/Default.cshtml)
+    =========================================================================
+    HƯỚNG DẪN:
+    1. Đổi `@model IEnumerable<string>` thành Model danh mục thật (VD: `@model IEnumerable<LoaiHang>`).
+    2. Bên trong vòng lặp `@foreach`, render link điều hướng hoặc gọi hàm AJAX lọc:
+       - Lọc tải lại trang:
+         <a class="nav-link" asp-controller="Home" asp-action="Index" asp-route-categoryId="@item.Id">@item.Name</a>
+       - Lọc bằng AJAX không tải lại trang:
+         <a class="nav-link" href="javascript:void(0)" onclick="filterByCategory(@item.Id, this)">@item.Name</a>
+*@
+@model IEnumerable<string>
+
+@foreach (var item in Model)
+{
+    <li class="nav-item">
+        <a class="nav-link" href="#">@item</a>
+    </li>
+}

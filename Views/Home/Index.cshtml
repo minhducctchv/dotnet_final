@@ -1,6 +1,37 @@
-@model IEnumerable<web_final.Models.HangHoa>
+@*
+    =========================================================================
+    TRANG CHỦ MẪU (Views/Home/Index.cshtml)
+    =========================================================================
+    HƯỚNG DẪN CẬP NHẬT KHI NHẬN ĐỀ THI:
+    1. Thêm dòng khai báo Model ở đầu file, ví dụ:
+       @model IEnumerable<TenModelCuaBan>
+    2. Xóa phần khung thông báo starter bên dưới và thay bằng:
+       - Giao diện danh sách (Table hoặc Grid Card cắt từ Template đề thi).
+       - Nút Thêm mới: <a asp-action="Create" class="btn btn-primary">Thêm mới</a>
+       - Trong vòng lặp @foreach (var item in Model), gắn các nút CRUD:
+           <a asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
+           <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+           <a asp-action="Delete" asp-route-id="@item.Id">Xóa</a>
+    3. Nếu đề thi yêu cầu lọc AJAX:
+       Tách phần lưới/bảng danh sách ra PartialView `Views/Shared/_ItemList.cshtml`
+       và gọi `<partial name="_ItemList" model="Model" />` ở đây.
+*@
 @{
     ViewData["Title"] = "Trang chủ";
 }
 
-<partial name="_ProductList" model="Model" />
+<div class="p-4 bg-light border rounded-3">
+    <h1 class="h3 mb-2">ASP.NET Core MVC — Project khởi tạo sẵn (Offline)</h1>
+    <p class="text-muted mb-3">
+        Project đang ở trạng thái sạch (chưa có chức năng nghiệp vụ), đã tải sẵn các NuGet package
+        và thư viện Bootstrap / jQuery / Validation để làm bài thi CRUD không cần Internet.
+    </p>
+    <hr />
+    <h2 class="h6 fw-bold">Các bước thực hiện khi nhận tài nguyên đề thi:</h2>
+    <ol class="mb-0">
+        <li>Chạy file <code>.sql</code> vào SQL Server và cập nhật tên Database trong <code>appsettings.json</code>.</li>
+        <li>Chạy lệnh <code>dotnet ef dbcontext scaffold ...</code> (hoặc tạo Model thủ công) vào thư mục <code>Models/</code>.</li>
+        <li>Copy CSS/JS/ảnh của Template vào <code>wwwroot/</code> và cắt HTML vào <code>_Layout</code>, <code>_Header</code>, <code>_Footer</code>.</li>
+        <li>Viết các chức năng CRUD + Lọc/Tìm kiếm trong <code>Controllers/</code> và <code>Views/</code> (xem chi tiết ở <code>README.md</code> và <code>knowledge.md</code>).</li>
+    </ol>
+</div>

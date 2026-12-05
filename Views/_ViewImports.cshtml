@@ -1,3 +1,8 @@
-﻿@using web_final
+@*
+    File này tự động áp dụng cho TẤT CẢ các file .cshtml trong thư mục Views/.
+    - @using giúp không cần gõ namespace đầy đủ (VD: dùng trực tiếp tên Model thay vì web_final.Models.TenModel).
+    - @addTagHelper bật các Tag Helper của MVC: asp-controller, asp-action, asp-route-id, asp-for, asp-items, asp-validation-for...
+*@
+@using web_final
 @using web_final.Models
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
